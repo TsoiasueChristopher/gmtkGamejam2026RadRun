@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dojdu3ck8muyd"]
+
+[ext_resource type="Script" uid="uid://dp8u78ay45pa0" path="res://game_manager.gd" id="1_70yv6"]
+[ext_resource type="PackedScene" uid="uid://1eefaqsiwlm7" path="res://entities/pickUps/time_add.tscn" id="2_smx3j"]
+[ext_resource type="PackedScene" uid="uid://g0x0bjkygri8" path="res://entities/pickUps/gunSpeed.tscn" id="3_o2178"]
+
+[node name="gameManager" type="Node" unique_id=2096031863]
+script = ExtResource("1_70yv6")
+powerUps = Array[PackedScene]([ExtResource("2_smx3j"), ExtResource("3_o2178")])

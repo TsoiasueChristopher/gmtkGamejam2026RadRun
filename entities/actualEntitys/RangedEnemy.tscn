@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://bse6js5sqwjs5"]
+
+[ext_resource type="Script" uid="uid://fkdtrxaieey2" path="res://entities/ranged_enemy.gd" id="1_a2is2"]
+[ext_resource type="Texture2D" uid="uid://7d5wduupca0h" path="res://entities/assets/chars/death.png" id="2_ngd8k"]
+[ext_resource type="Texture2D" uid="uid://cyjal17w8ljvp" path="res://entities/assets/chars/enemy_red_walk.png" id="3_ngd8k"]
+[ext_resource type="PackedScene" uid="uid://bxie5rusxi4be" path="res://entities/weapons/gun.tscn" id="8_a2is2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4v74l"]
+atlas = ExtResource("2_ngd8k")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52nlc"]
+atlas = ExtResource("2_ngd8k")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iodcd"]
+atlas = ExtResource("2_ngd8k")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4rfm"]
+atlas = ExtResource("2_ngd8k")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blrrs"]
+atlas = ExtResource("2_ngd8k")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8ec0"]
+atlas = ExtResource("2_ngd8k")
+region = Rect2(128, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8js0d"]
+atlas = ExtResource("2_ngd8k")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xbsi5"]
+atlas = ExtResource("2_ngd8k")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x13t3"]
+atlas = ExtResource("2_ngd8k")
+region = Rect2(256, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1fe6"]
+atlas = ExtResource("3_ngd8k")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_woywy"]
+atlas = ExtResource("3_ngd8k")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_huqyf"]
+atlas = ExtResource("3_ngd8k")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2is2"]
+atlas = ExtResource("3_ngd8k")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l7mpo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4v74l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52nlc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iodcd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4rfm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_blrrs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g8ec0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8js0d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xbsi5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x13t3")
+}],
+"loop": 0,
+"name": &"dead",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o1fe6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_woywy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_huqyf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2is2")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e4p34"]
+radius = 35.0
+height = 130.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_761v4"]
+radius = 3421.0583
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l7mpo"]
+radius = 648.2785
+
+[sub_resource type="LabelSettings" id="LabelSettings_nfp2m"]
+font_size = 32
+
+[node name="RangedEnemy" type="StaticBody2D" unique_id=1242038592 node_paths=PackedStringArray("weapon")]
+collision_layer = 2
+collision_mask = 3
+collision_priority = 0.5
+script = ExtResource("1_a2is2")
+speed = 300
+startingTime = 15.0
+weapon = NodePath("gun")
+hitStun = 0.125
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=377390543]
+sprite_frames = SubResource("SpriteFrames_l7mpo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1816624103]
+visible = false
+shape = SubResource("CapsuleShape2D_e4p34")
+
+[node name="aggroRange" type="Area2D" parent="." unique_id=1677036732]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="aggroRange" unique_id=485850461]
+position = Vector2(-2, -1)
+shape = SubResource("CircleShape2D_761v4")
+
+[node name="damageRange" type="Area2D" parent="." unique_id=1263706612]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="damageRange" unique_id=2136261737]
+position = Vector2(-4, 3)
+shape = SubResource("CircleShape2D_l7mpo")
+
+[node name="hp" type="Label" parent="." unique_id=1898817581]
+z_index = 1
+offset_left = -30.0
+offset_top = -18.0
+offset_right = 77.0
+offset_bottom = 64.0
+text = "0.00"
+label_settings = SubResource("LabelSettings_nfp2m")
+
+[node name="gun" parent="." unique_id=811015399 instance=ExtResource("8_a2is2")]
+position = Vector2(2, -2)
+scale = Vector2(0.5, 0.5)
+bulScale = 3.0
+speed = 350.0
+weaponCoolDown = 1.0
+layer = Array[int]([1])
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="body_entered" from="aggroRange" to="." method="_on_aggro_range_body_entered"]
+[connection signal="body_entered" from="damageRange" to="." method="_on_damage_range_body_entered"]
+[connection signal="body_exited" from="damageRange" to="." method="_on_damage_range_body_exited"]

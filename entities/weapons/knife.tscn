@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://c388c4lm7cs1w"]
+
+[ext_resource type="Script" uid="uid://d2pwmgyb81cjm" path="res://entities/knife.gd" id="1_8doxj"]
+[ext_resource type="Texture2D" uid="uid://thed6ssgbtu7" path="res://entities/assets/weapons/knife.png" id="2_qv664"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_761v4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qv664")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_761v4"]
+radius = 8.0
+height = 54.0
+
+[node name="knife" type="Node2D" unique_id=179992317 node_paths=PackedStringArray("sprite")]
+scale = Vector2(-1, 1)
+script = ExtResource("1_8doxj")
+holdTime = 0.2
+hitTime = 0.2
+weaponCoolDown = 2.0
+resetTime = 0.3
+dmg = 10.0
+sprite = NodePath("Sprite2D")
+metadata/_custom_type_script = "uid://cvh3e8v8jb5c0"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=55093274]
+rotation = 1.0471976
+sprite_frames = SubResource("SpriteFrames_761v4")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1044530391]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=56601825]
+position = Vector2(35, -5)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_761v4")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

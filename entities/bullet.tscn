@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dfosnvoce8nix"]
+
+[ext_resource type="Script" uid="uid://b22s3myn5o0px" path="res://entities/bullet.gd" id="1_opdhh"]
+[ext_resource type="Texture2D" uid="uid://cu4lrx0815d8r" path="res://entities/assets/weapons/bullet.png" id="2_a2iae"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l7mpo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_a2iae")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l7mpo"]
+size = Vector2(26, 14)
+
+[node name="bullet" type="Area2D" unique_id=1013880905]
+process_mode = 4
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_opdhh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=444739295]
+rotation = 1.5707964
+scale = Vector2(0.23149744, 0.29610592)
+sprite_frames = SubResource("SpriteFrames_l7mpo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=658916929]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_l7mpo")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

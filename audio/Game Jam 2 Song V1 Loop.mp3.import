@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bign83yncewo1"
+path="res://.godot/imported/Game Jam 2 Song V1 Loop.mp3-f14747dd067e8d56c78af3209778dd8f.mp3str"
+
+[deps]
+
+source_file="res://audio/Game Jam 2 Song V1 Loop.mp3"
+dest_files=["res://.godot/imported/Game Jam 2 Song V1 Loop.mp3-f14747dd067e8d56c78af3209778dd8f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

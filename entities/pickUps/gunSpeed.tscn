@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://g0x0bjkygri8"]
+
+[ext_resource type="Script" uid="uid://20vlxmkql8hu" path="res://pickup.gd" id="1_y30oy"]
+[ext_resource type="Texture2D" uid="uid://c015gd52ysevn" path="res://entities/assets/greenSquare/gunSpeed.png" id="2_h18vi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_761v4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4fxp5"]
+atlas = ExtResource("2_h18vi")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5dpoy"]
+atlas = ExtResource("2_h18vi")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5jrdw"]
+atlas = ExtResource("2_h18vi")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_761v4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4fxp5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5dpoy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5jrdw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="pickup" type="Area2D" unique_id=1772100126]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_y30oy")
+type = "gunSpeed"
+lifeTime = 10.0
+metadata/_custom_type_script = "uid://20vlxmkql8hu"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1111702128]
+shape = SubResource("CircleShape2D_761v4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1161066812]
+scale = Vector2(0.75, 0.72)
+sprite_frames = SubResource("SpriteFrames_761v4")
+autoplay = "default"
+frame_progress = 0.61885375

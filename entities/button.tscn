@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cqtclk4iek337"]
+
+[ext_resource type="Script" uid="uid://ck78vnf5vy53w" path="res://entities/button.gd" id="1_ck3ch"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ck3ch"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_761v4"]
+
+[node name="button" type="Area2D" unique_id=2041990894]
+script = ExtResource("1_ck3ch")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=606668715]
+modulate = Color(0, 0.32941177, 1, 1)
+position = Vector2(-9.536743e-07, -9.536743e-07)
+scale = Vector2(20, 20)
+texture = SubResource("PlaceholderTexture2D_ck3ch")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1912555151]
+shape = SubResource("RectangleShape2D_761v4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://bp30e2r641g6n"]
+
+[ext_resource type="Script" uid="uid://c4t3dmtae8tuf" path="res://entities/melee_enemy.gd" id="1_d1080"]
+[ext_resource type="Texture2D" uid="uid://beyd3fbw8ho5p" path="res://entities/assets/greenSquare/greenSquareAtt1.png" id="2_v4011"]
+[ext_resource type="Texture2D" uid="uid://b308jinstnan" path="res://entities/assets/greenSquare/greenSquareAtt2.png" id="3_e6emv"]
+[ext_resource type="Texture2D" uid="uid://26fr54bygi44" path="res://entities/assets/greenSquare/greenSquareAtt3.png" id="4_unwb4"]
+[ext_resource type="Texture2D" uid="uid://b3o600aen1x1l" path="res://entities/assets/greenSquare/greenSquareAtt4.png" id="5_xcwdq"]
+[ext_resource type="Texture2D" uid="uid://7d5wduupca0h" path="res://entities/assets/chars/death.png" id="6_d1080"]
+[ext_resource type="Texture2D" uid="uid://bsf6mlv6tiiwi" path="res://entities/assets/chars/enemy_purp_walk.png" id="7_d1080"]
+[ext_resource type="PackedScene" uid="uid://c388c4lm7cs1w" path="res://entities/weapons/knife.tscn" id="8_d1080"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_snpcb"]
+atlas = ExtResource("6_d1080")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xlo1r"]
+atlas = ExtResource("6_d1080")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6je7s"]
+atlas = ExtResource("6_d1080")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ouc5a"]
+atlas = ExtResource("6_d1080")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ol67n"]
+atlas = ExtResource("6_d1080")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blpe6"]
+atlas = ExtResource("6_d1080")
+region = Rect2(128, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6licm"]
+atlas = ExtResource("6_d1080")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8wgfo"]
+atlas = ExtResource("6_d1080")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuipp"]
+atlas = ExtResource("6_d1080")
+region = Rect2(256, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4011"]
+atlas = ExtResource("7_d1080")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6emv"]
+atlas = ExtResource("7_d1080")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_unwb4"]
+atlas = ExtResource("7_d1080")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcwdq"]
+atlas = ExtResource("7_d1080")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l7mpo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_v4011")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_e6emv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_unwb4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_xcwdq")
+}],
+"loop": 0,
+"name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_snpcb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xlo1r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6je7s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ouc5a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ol67n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_blpe6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6licm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8wgfo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuipp")
+}],
+"loop": 0,
+"name": &"dead",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v4011")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e6emv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_unwb4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xcwdq")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e4p34"]
+radius = 35.0
+height = 130.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_761v4"]
+radius = 4003.1443
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l7mpo"]
+radius = 101.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_nfp2m"]
+font_size = 50
+
+[node name="meleeEnemy" type="StaticBody2D" unique_id=1242038592 node_paths=PackedStringArray("weapon")]
+collision_layer = 4
+collision_priority = 0.5
+script = ExtResource("1_d1080")
+speed = 550
+startingTime = 20.0
+weapon = NodePath("knife")
+hitStun = 0.125
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=377390543]
+sprite_frames = SubResource("SpriteFrames_l7mpo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1816624103]
+visible = false
+shape = SubResource("CapsuleShape2D_e4p34")
+
+[node name="aggroRange" type="Area2D" parent="." unique_id=1677036732]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="aggroRange" unique_id=485850461]
+position = Vector2(-2, -1)
+shape = SubResource("CircleShape2D_761v4")
+
+[node name="damageRange" type="Area2D" parent="." unique_id=1263706612]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="damageRange" unique_id=2136261737]
+position = Vector2(-4, 3)
+shape = SubResource("CircleShape2D_l7mpo")
+
+[node name="hp" type="Label" parent="." unique_id=1898817581]
+z_index = 1
+offset_left = -51.0
+offset_top = -34.0
+offset_right = 68.0
+offset_bottom = 54.0
+text = "0.00"
+label_settings = SubResource("LabelSettings_nfp2m")
+
+[node name="knife" parent="." unique_id=179992317 instance=ExtResource("8_d1080")]
+scale = Vector2(1.5, 1.5)
+resetTime = 0.2
+layer = Array[int]([1])
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="body_entered" from="aggroRange" to="." method="_on_aggro_range_body_entered"]
+[connection signal="body_entered" from="damageRange" to="." method="_on_damage_range_body_entered"]
+[connection signal="body_exited" from="damageRange" to="." method="_on_damage_range_body_exited"]

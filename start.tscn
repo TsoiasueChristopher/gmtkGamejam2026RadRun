@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://djvu2j26mtjnv"]
+
+[ext_resource type="Script" uid="uid://csg8tsd34vxg2" path="res://start.gd" id="1_ots34"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_761v4"]
+font_size = 64
+
+[sub_resource type="SystemFont" id="SystemFont_bx8uy"]
+
+[sub_resource type="Theme" id="Theme_761v4"]
+default_font = SubResource("SystemFont_bx8uy")
+default_font_size = 64
+
+[sub_resource type="SystemFont" id="SystemFont_fovbs"]
+
+[sub_resource type="Theme" id="Theme_l7mpo"]
+default_font = SubResource("SystemFont_fovbs")
+default_font_size = 64
+
+[node name="Control" type="Control" unique_id=771101950]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ots34")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=758595784]
+z_index = -1
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.48127857, 0.4005755, 0.09793062, 1)
+
+[node name="Panel" type="Panel" parent="ColorRect" unique_id=1397546809]
+layout_mode = 0
+offset_left = 229.0
+offset_top = 126.0
+offset_right = 979.0
+offset_bottom = 496.0
+
+[node name="Label" type="Label" parent="ColorRect/Panel" unique_id=1364446646]
+layout_mode = 0
+offset_right = 750.0
+offset_bottom = 130.0
+text = "Rad Run"
+label_settings = SubResource("LabelSettings_761v4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="play" type="Button" parent="ColorRect/Panel" unique_id=63093578]
+layout_mode = 0
+offset_left = 185.0
+offset_top = 130.0
+offset_right = 577.0
+offset_bottom = 226.0
+theme = SubResource("Theme_761v4")
+text = "play"
+
+[node name="quit" type="Button" parent="ColorRect/Panel" unique_id=2055251442]
+layout_mode = 0
+offset_left = 185.0
+offset_top = 259.0
+offset_right = 577.0
+offset_bottom = 355.0
+theme = SubResource("Theme_l7mpo")
+text = "quit"

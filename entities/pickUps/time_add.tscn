@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://1eefaqsiwlm7"]
+
+[ext_resource type="Script" uid="uid://20vlxmkql8hu" path="res://pickup.gd" id="1_xrl8b"]
+[ext_resource type="Texture2D" uid="uid://bs4pd862ob7lj" path="res://entities/assets/greenSquare/timeUp.png" id="2_nxkas"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_761v4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tk7qv"]
+atlas = ExtResource("2_nxkas")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h32mt"]
+atlas = ExtResource("2_nxkas")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_am71s"]
+atlas = ExtResource("2_nxkas")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nr7yt"]
+atlas = ExtResource("2_nxkas")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wni5k"]
+atlas = ExtResource("2_nxkas")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qsuo3"]
+atlas = ExtResource("2_nxkas")
+region = Rect2(128, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cifuy"]
+atlas = ExtResource("2_nxkas")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5hqq4"]
+atlas = ExtResource("2_nxkas")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_761v4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tk7qv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h32mt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_am71s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nr7yt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wni5k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qsuo3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cifuy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5hqq4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="timeAdd" type="Area2D" unique_id=392928536]
+collision_layer = 16
+script = ExtResource("1_xrl8b")
+type = "timeAdd"
+lifeTime = 10.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=702993718]
+shape = SubResource("CircleShape2D_761v4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=285999824]
+scale = Vector2(1.0034368, 0.98979956)
+sprite_frames = SubResource("SpriteFrames_761v4")
+autoplay = "default"
+frame_progress = 0.007904324

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bxie5rusxi4be"]
+
+[ext_resource type="Script" uid="uid://dg2lnr8dqrqvi" path="res://entities/gun.gd" id="1_psnrh"]
+[ext_resource type="PackedScene" uid="uid://dfosnvoce8nix" path="res://entities/bullet.tscn" id="2_5rgjm"]
+[ext_resource type="Texture2D" uid="uid://b8i8y32j6vh1h" path="res://entities/assets/weapons/gun.png" id="2_an1ol"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_761v4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_an1ol")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="gun" type="Node2D" unique_id=811015399]
+script = ExtResource("1_psnrh")
+recoil = 10.0
+bulScale = 1.0
+speed = 200.0
+lifeTime = 5.0
+bullet = ExtResource("2_5rgjm")
+weaponCoolDown = 4.0
+resetTime = 0.125
+dmg = 5.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1546515607]
+position = Vector2(18, -5)
+sprite_frames = SubResource("SpriteFrames_761v4")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1557257016]
+position = Vector2(79, -20)
+
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=138049258]
+position = Vector2(38, -20)
